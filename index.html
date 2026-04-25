@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Débarras & Services SUD 83 | Service de débarras Premium</title>
+    <meta name="description" content="Service de débarras de maison, appartement et nettoyage dans le Var. Noté 5/5. Prestations rapides, soignées et au juste prix.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0B1B3D', // Premium Dark Blue
+                            gold: '#D4AF37', // Elegant Gold
+                            goldlight: '#f1c438',
+                            light: '#F8F9FA',
+                            dark: '#111827'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .glass-nav {
+            background: rgba(11, 27, 61, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #D4AF37, #f1c438);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Input styling overrides */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            filter: invert(0.5) sepia(1) saturate(3) hue-rotate(5deg);
+        }
+
+        /* Hero Overlay */
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(11, 27, 61, 0.9), rgba(11, 27, 61, 0.6));
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-gray-800 antialiased pt-20">
+
+    <!-- Navbar -->
+    <nav class="glass-nav fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="box" class="text-brand-gold h-8 w-8"></i>
+                    <div class="flex flex-col">
+                        <span class="text-white font-serif font-bold text-lg md:text-xl leading-tight">SUD 83</span>
+                        <span class="text-brand-gold text-xs uppercase tracking-widest">Débarras & Services</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#services" class="text-gray-300 hover:text-brand-gold transition">Services</a>
+                    <a href="#avis" class="text-gray-300 hover:text-brand-gold transition">Avis</a>
+                    <a href="#simulateur" class="text-gray-300 hover:text-brand-gold transition">Simulateur</a>
+                    <a href="#rappel" class="bg-brand-gold text-brand-navy font-semibold px-5 py-2.5 rounded-full hover:bg-brand-goldlight transition transform hover:scale-105 shadow-lg flex items-center gap-2">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i> Être rappelé
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-gold hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="h-8 w-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-navy border-t border-brand-gold/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#services" class="text-gray-300 hover:text-brand-gold block px-3 py-2 rounded-md text-base font-medium">Services</a>
+                <a href="#avis" class="text-gray-300 hover:text-brand-gold block px-3 py-2 rounded-md text-base font-medium">Avis clients</a>
+                <a href="#simulateur" class="text-gray-300 hover:text-brand-gold block px-3 py-2 rounded-md text-base font-medium">Estimer le coût</a>
+                <a href="#rappel" class="text-brand-gold font-bold block px-3 py-2 rounded-md text-base">Prendre RDV téléphonique</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-brand-navy min-h-[85vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Intérieur premium et propre" class="w-full h-full object-cover object-center opacity-60">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-2/3" data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-6">
+                    <div class="flex text-brand-gold">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <span class="text-white text-sm font-medium">Note de 5.0/5 (10 avis vérifiés)</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white leading-tight tracking-tight mb-8">
+                    L'excellence du Débarras
+                    <span class="text-brand-gold block mt-2 text-3xl md:text-4xl lg:text-5xl font-normal tracking-normal">
+                        Rapide, Discret, Impeccable.
+                    </span>
+                </h1>
+                
+                <p class="text-base md:text-lg text-gray-300 mb-8 max-w-xl font-light leading-relaxed">
+                    Anthony et son équipe vous accompagnent dans le débarras de maison, d'appartement et le transport. Un service de confiance dans le Var (83) et les Alpes-Maritimes.
+                </p>
+                
+                <div class="flex flex-row flex-wrap gap-3 justify-start">
+                    <a href="#simulateur" class="bg-brand-gold text-brand-navy px-6 py-3.5 rounded-full font-bold text-base hover:bg-brand-goldlight transition shadow-lg flex items-center justify-center gap-2">
+                        <i data-lucide="calculator" class="w-5 h-5"></i> Simuler un devis
+                    </a>
+                    <a href="tel:0624736300" class="bg-transparent border-[1.5px] border-white text-white px-6 py-3.5 rounded-full font-bold text-base hover:bg-white hover:text-brand-navy transition flex items-center justify-center gap-2">
+                        <i data-lucide="phone" class="w-5 h-5"></i> 06 24 73 63 00
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm mt-4 italic">Ouvert aujourd'hui dès 08:00</p>
+            </div>
+            
+            <div class="hidden md:flex w-full md:w-1/3 justify-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <!-- Trust Badge -->
+                <div class="bg-white/10 backdrop-blur-lg border border-brand-gold/30 p-8 rounded-2xl shadow-2xl text-center">
+                    <i data-lucide="shield-check" class="w-16 h-16 text-brand-gold mx-auto mb-4"></i>
+                    <h3 class="text-white font-serif text-2xl mb-2">Service Premium</h3>
+                    <p class="text-gray-300 text-sm">Respect des lieux, équipes professionnelles, réactivité garantie.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-serif text-brand-navy mb-4">Nos Prestations</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Une gamme complète de services pour répondre à vos besoins avec le plus grand soin.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div class="bg-brand-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Débarras de maison" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute -top-8 right-8 bg-brand-gold text-brand-navy p-4 rounded-full shadow-lg z-20">
+                            <i data-lucide="home" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif text-brand-navy mb-3">Débarras Complet</h3>
+                        <p class="text-gray-600 mb-4">Maisons, appartements, caves, greniers. Enlèvement rapide des meubles, cartons et objets encombrants.</p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-brand-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Service de nettoyage" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute -top-8 right-8 bg-brand-gold text-brand-navy p-4 rounded-full shadow-lg z-20">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif text-brand-navy mb-3">Nettoyage</h3>
+                        <p class="text-gray-600 mb-4">Nettoyage post-débarras minutieux. Nous laissons l'appartement ou la maison dans un état de propreté irréprochable.</p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-brand-light rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-brand-navy/20 group-hover:bg-transparent transition duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Transport logistique" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-8 relative">
+                        <div class="absolute -top-8 right-8 bg-brand-gold text-brand-navy p-4 rounded-full shadow-lg z-20">
+                            <i data-lucide="truck" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif text-brand-navy mb-3">Transport & Manutention</h3>
+                        <p class="text-gray-600 mb-4">Transport sécurisé de vos biens précieux, meubles et marchandises de la côte d'Azur à votre destination.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section (Simulator & Callback) -->
+    <section class="py-24 bg-brand-navy relative overflow-hidden" id="interactif">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full border border-brand-gold"></div>
+            <div class="absolute bottom-0 right-0 w-1/2 h-1/2 bg-brand-gold rounded-full filter blur-[150px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Quote Simulator -->
+                <div id="simulateur" class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl" data-aos="fade-right">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3 bg-brand-navy text-brand-gold rounded-xl">
+                            <i data-lucide="calculator" class="w-8 h-8"></i>
+                        </div>
+                        <h2 class="text-3xl font-serif text-brand-navy">Simulateur de Devis</h2>
+                    </div>
+                    <p class="text-gray-600 mb-8">Obtenez une estimation immédiate pour votre projet de débarras. Sans engagement.</p>
+
+                    <form id="sim-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Type de bien</label>
+                            <select id="sim-type" class="w-full border-gray-300 rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none">
+                                <option value="appartement">Appartement</option>
+                                <option value="maison">Maison / Villa</option>
+                                <option value="cave">Cave / Garage</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Surface (en m²)</label>
+                                <input type="number" id="sim-surface" min="10" value="50" class="w-full border-gray-300 rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Niveau d'encombrement</label>
+                                <select id="sim-volume" class="w-full border-gray-300 rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none">
+                                    <option value="1">Faible (Quelques meubles)</option>
+                                    <option value="2" selected>Moyen (Mobilier standard)</option>
+                                    <option value="3">Important (Très chargé/Syndrome Diogène)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Accessibilité</label>
+                            <select id="sim-acces" class="w-full border-gray-300 rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none">
+                                <option value="0">Rez-de-chaussée ou Ascenseur</option>
+                                <option value="1">Étage sans ascenseur (1er - 2ème)</option>
+                                <option value="2">Étage élevé sans ascenseur (3ème+)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" onclick="calculerDevis()" class="w-full bg-brand-navy text-white font-bold py-4 rounded-xl hover:bg-opacity-90 transition shadow-lg">
+                            Calculer mon estimation
+                        </button>
+                    </form>
+
+                    <!-- Result Box (Hidden by default) -->
+                    <div id="sim-resultat" class="hidden mt-8 p-6 bg-brand-light border-2 border-brand-gold rounded-xl text-center transform transition-all duration-500 scale-95 opacity-0">
+                        <p class="text-gray-600 text-sm uppercase tracking-wider mb-2">Votre estimation *</p>
+                        <p class="text-4xl font-serif text-brand-navy font-bold mb-2">Entre <span id="prix-min">0</span>€ et <span id="prix-max">0</span>€</p>
+                        <p class="text-xs text-gray-500">* Prix TTC indicatif, déduction faite de la revente éventuelle. Un devis final gratuit sera établi sur place.</p>
+                    </div>
+                </div>
+
+                <!-- Callback Booking -->
+                <div id="rappel" class="bg-gradient-to-br from-[#1a2b54] to-brand-navy rounded-3xl p-8 md:p-12 shadow-2xl border border-white/10 text-white" data-aos="fade-left">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="p-3 bg-brand-gold text-brand-navy rounded-xl">
+                            <i data-lucide="calendar-clock" class="w-8 h-8"></i>
+                        </div>
+                        <h2 class="text-3xl font-serif text-white">Être rappelé par Anthony</h2>
+                    </div>
+                    <p class="text-gray-300 mb-8">Réservez un créneau téléphonique. Nous analyserons votre besoin ensemble.</p>
+
+                    <form id="rappel-form" class="space-y-6" onsubmit="soumettreRappel(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Nom complet</label>
+                                <input type="text" required class="w-full bg-white/5 border-white/20 text-white placeholder-gray-400 rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Téléphone</label>
+                                <input type="tel" required placeholder="06 00 00 00 00" class="w-full bg-white/5 border-white/20 text-white placeholder-gray-400 rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Date souhaitée</label>
+                                <input type="date" required class="w-full bg-white/5 border-white/20 text-white rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none color-scheme-dark">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Heure (dès 08:00)</label>
+                                <input type="time" required min="08:00" max="20:00" class="w-full bg-white/5 border-white/20 text-white rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Précisions (Optionnel)</label>
+                            <textarea rows="2" class="w-full bg-white/5 border-white/20 text-white placeholder-gray-400 rounded-lg p-3 border focus:ring-brand-gold focus:border-brand-gold transition outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-brand-gold text-brand-navy font-bold py-4 rounded-xl hover:bg-brand-goldlight transition shadow-[0_0_20px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle"></i> Confirmer la réservation
+                        </button>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="rappel-success" class="hidden text-center py-10">
+                        <i data-lucide="check-circle-2" class="w-20 h-20 text-green-400 mx-auto mb-4"></i>
+                        <h3 class="text-2xl font-serif mb-2">Demande confirmée !</h3>
+                        <p class="text-gray-300">Anthony vous rappellera au créneau sélectionné.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="avis" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <div class="flex justify-center items-center gap-3 mb-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-8 h-8">
+                    <h2 class="text-3xl md:text-5xl font-serif text-brand-navy">Avis Clients</h2>
+                </div>
+                <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full mb-6"></div>
+                <div class="flex justify-center items-center gap-2 text-2xl font-bold text-brand-navy">
+                    5,0 
+                    <div class="flex text-brand-gold">
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                        <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                    </div>
+                    <span class="text-lg text-gray-500 font-normal">(10 avis)</span>
+                </div>
+                <p class="text-gray-500 text-sm mt-2">Mots clés les plus cités : respect, meubles, prix, rapidité.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center font-bold text-xl">M</div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy">MARTINE COUTANT LOPEZ</h4>
+                            <div class="flex text-brand-gold text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Nous avons fait appel à l’entreprise D’Antony pour débarrasser l’appartement de ma belle-mère et assurer le transport de marchandises (cartons, vélo, matelas…) de Fréjus à Mandelieu. Prestation excellente."</p>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-pink-100 text-pink-700 rounded-full flex items-center justify-center font-bold text-xl">C</div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy">caro boudarel</h4>
+                            <div class="flex text-brand-gold text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Prestation d'Anthony et de son équipe parfaite. Débarrassage et nettoyage d'un appartement fait rapidement et le prix est plus que raisonnable vu les quantités de meubles, bouquins.. etc a enlever."</p>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-green-100 text-green-700 rounded-full flex items-center justify-center font-bold text-xl">L</div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy">Laurent Crincket</h4>
+                            <div class="flex text-brand-gold text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Excellent contact avec Anthony avec qui une relation de confiance s'est établie de suite pour le vidage d' un appartement. Félicitations pour lui et son équipe pour leur travail dans le respect des lieux."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy text-gray-400 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-2 mb-4 text-white">
+                    <i data-lucide="box" class="text-brand-gold h-6 w-6"></i>
+                    <span class="font-serif font-bold text-xl">SUD 83</span>
+                </div>
+                <p class="mb-4">Votre partenaire de confiance pour tous vos besoins en débarras, nettoyage et transport dans le Var.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-brand-gold transition"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-gold transition"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold mb-4">Contact Direct</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-brand-gold"></i>
+                        <a href="tel:0624736300" class="hover:text-white transition">06 24 73 63 00</a>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4 text-brand-gold"></i>
+                        <span>Lun - Sam : 08:00 - 20:00</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold"></i>
+                        <span>Intervention dans tout le Var (83)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4">Liens Utiles</h4>
+                <ul class="space-y-2">
+                    <li><a href="#services" class="hover:text-white transition">Nos Services</a></li>
+                    <li><a href="#simulateur" class="hover:text-white transition">Demander un Devis</a></li>
+                    <li><a href="#avis" class="hover:text-white transition">Avis Clients</a></li>
+                    <li><a href="#" class="hover:text-white transition">Mentions légales</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-white/10 text-sm text-center">
+            &copy; 2026 Débarras & Services SUD 83. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- Mobile Action Bar (Sticky Bottom) -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-brand-navy shadow-[0_-10px_20px_rgba(0,0,0,0.2)] z-50 flex">
+        <a href="tel:0624736300" class="flex-1 py-4 flex justify-center items-center gap-2 text-white font-bold border-r border-white/10">
+            <i data-lucide="phone" class="w-5 h-5"></i> Appeler
+        </a>
+        <a href="#rappel" class="flex-1 py-4 flex justify-center items-center gap-2 bg-brand-gold text-brand-navy font-bold">
+            <i data-lucide="calendar" class="w-5 h-5"></i> Réserver
+        </a>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+        
+        // Initialize Animations
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+        
+        // Close menu on link click
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Quote Simulator Logic
+        function calculerDevis() {
+            const surface = parseFloat(document.getElementById('sim-surface').value) || 0;
+            const volumeLvl = parseFloat(document.getElementById('sim-volume').value);
+            const accessLvl = parseFloat(document.getElementById('sim-acces').value);
+            
+            // Base logic mapping (very simplified for estimate)
+            // Volume factor: 1 (Faible) = 0.2m3/m², 2 (Moyen) = 0.5m3/m², 3 (Fort) = 0.8m3/m²
+            let volumeM3 = 0;
+            if(volumeLvl === 1) volumeM3 = surface * 0.2;
+            else if(volumeLvl === 2) volumeM3 = surface * 0.5;
+            else if(volumeLvl === 3) volumeM3 = surface * 0.8;
+
+            // Base price per m3 (e.g., 35€/m3 to clear)
+            let basePrice = volumeM3 * 35;
+
+            // Accessibility penalty
+            if(accessLvl === 1) basePrice *= 1.15; // +15%
+            if(accessLvl === 2) basePrice *= 1.30; // +30%
+
+            // Add base intervention cost
+            basePrice += 150; 
+
+            // Create a range
+            const prixMin = Math.round(basePrice * 0.8 / 10) * 10; // Round to nearest 10
+            const prixMax = Math.round(basePrice * 1.2 / 10) * 10;
+
+            // Display Result with animation
+            const resultBox = document.getElementById('sim-resultat');
+            document.getElementById('prix-min').innerText = prixMin;
+            document.getElementById('prix-max').innerText = prixMax;
+            
+            resultBox.classList.remove('hidden');
+            // small delay to allow display:block to apply before animating opacity/scale
+            setTimeout(() => {
+                resultBox.classList.remove('opacity-0', 'scale-95');
+                resultBox.classList.add('opacity-100', 'scale-100');
+            }, 50);
+        }
+
+        // Callback Form Submission Logic
+        function soumettreRappel(e) {
+            e.preventDefault(); // Prevent page reload
+            const form = document.getElementById('rappel-form');
+            const success = document.getElementById('rappel-success');
+            
+            // Hide form, show success
+            form.style.display = 'none';
+            success.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
